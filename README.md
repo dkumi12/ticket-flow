@@ -2,6 +2,8 @@
 
 Build a stateful workflow that classifies a support ticket, routes it to a specialist, reviews the draft, and returns a final response.
 
+**Live application:** [TicketFlow AI on Render](https://ticket-flow-9xpv.onrender.com/)
+
 ## Lab summary
 
 | Item | Value |
@@ -25,7 +27,22 @@ Build a stateful workflow that classifies a support ticket, routes it to a speci
 | LangGraph | Stores workflow state and controls branching and looping. |
 | Boto3/AWS CLI | Supplies AWS authentication and direct Bedrock testing. |
 
-## Architecture
+## Deployed architecture
+
+```mermaid
+flowchart TD
+    A["User browser"] -->|HTTPS| B["Render web service"]
+    B --> C["Docker container"]
+    C --> D["Uvicorn + FastAPI"]
+    D --> E["LangGraph workflow"]
+    E --> F["LangChain prompts"]
+    F -->|API request| G["OpenRouter model"]
+    G -->|Model response| F
+    E -->|Final state| D
+    D -->|JSON + static files| A
+```
+
+## AI workflow
 
 ```mermaid
 flowchart TD
@@ -38,8 +55,20 @@ flowchart TD
     E --> G
     F --> G
     G -->|Approved| H["Final response"]
-    G -->|Revise, maximum once| I["Revise response"]
+    G -->|Revise once| I["Revise response"]
     I --> G
+```
+
+## Delivery pipeline
+
+```mermaid
+flowchart LR
+    A["Developer push"] --> B["GitHub repository"]
+    B --> C["GitHub Actions CI"]
+    C --> D["Syntax check + pytest"]
+    D --> E["Docker image build"]
+    E --> F["Render deployment"]
+    F --> G["Live TicketFlow service"]
 ```
 
 ## Project structure
@@ -394,4 +423,3 @@ There is no EC2 instance, database, Lambda function, or Bedrock provisioned thro
 - [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview)
 - [LangGraph Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api)
 - [LangGraph workflows and agents](https://docs.langchain.com/oss/python/langgraph/workflows-agents)
-
