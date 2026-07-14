@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI support ticket classification and response workflow">
+  <title>TicketFlow AI</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="brand"><span class="brand-mark">TF</span> TicketFlow AI</div>
+      <p class="eyebrow">LANGCHAIN · LANGGRAPH · OPENROUTER</p>
+      <h1>Turn a support ticket into an actionable response.</h1>
+      <p class="intro">The workflow classifies the issue, routes it to a specialist and reviews the draft before returning it.</p>
+    </header>
+
+    <section class="workspace">
+      <form id="ticket-form" class="panel input-panel">
+        <div class="panel-heading">
+          <div><span class="step">01</span><h2>Customer ticket</h2></div>
+          <span id="character-count">0 / 2000</span>
+        </div>
+        <label class="sr-only" for="ticket">Support ticket</label>
+        <textarea id="ticket" maxlength="2000" minlength="10" required placeholder="Example: I was charged twice for the same monthly subscription..."></textarea>
+        <div class="examples">
+          <button type="button" data-example="The application returns a 500 error whenever I upload a CSV file.">Technical</button>
+          <button type="button" data-example="My card was charged twice for the same subscription renewal.">Billing</button>
+          <button type="button" data-example="Where can I find your documentation and normal support hours?">General</button>
+        </div>
+        <button id="submit-button" class="primary" type="submit">
+          <span>Run workflow</span><span aria-hidden="true">→</span>
+        </button>
+        <p class="privacy">Do not enter passwords, API keys, full card numbers or private credentials.</p>
+      </form>
+
+      <section class="panel result-panel" aria-live="polite">
+        <div class="panel-heading"><div><span class="step">02</span><h2>Workflow result</h2></div><span id="status" class="status idle">Ready</span></div>
+        <div id="empty-state" class="empty-state"><div class="orbit"></div><p>Your classification and approved response will appear here.</p></div>
+        <div id="result" class="result hidden">
+          <div class="badges"><span id="category" class="badge"></span><span id="urgency" class="badge"></span><span id="revisions" class="badge"></span></div>
+          <div class="result-block"><h3>Summary</h3><p id="summary"></p></div>
+          <div class="result-block response"><h3>Final response</h3><p id="final-response"></p></div>
+        </div>
+        <div id="error" class="error hidden"></div>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
+
