@@ -29,11 +29,11 @@ jobs:
         run: |
           python -m py_compile src/app.py src/api.py
 
-      - - name: Run tests
-  env:
-    OPENROUTER_API_KEY: test-placeholder
-    OPENROUTER_MODEL_ID: openai/gpt-4o-mini
-  run: pytest -q
+      - name: Run tests
+        env:
+          OPENROUTER_API_KEY: test-placeholder
+          OPENROUTER_MODEL_ID: openai/gpt-4o-mini
+        run: pytest -q
 
       - name: Build Docker image
         run: docker build -t ticketflow-ai:${{ github.sha }} .
